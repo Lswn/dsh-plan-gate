@@ -102,6 +102,7 @@ Word order does not matter. Two questions: **is there an approval expression**, 
 | 收到 / 好嘞 / 要得 (acknowledgement, dialect) | approve |
 | 你执行吧 / 动吧 / 开工吧 | approve |
 | 我赞同这个方案 | approve |
+| 允许 / 允许吧 | approve; 不允许 is a refusal |
 | 同意，但还要加个日志 | amend |
 | 日志要加，我同意 | amend |
 | 可以吗？ / 收到了吗？ | new instruction (question) |

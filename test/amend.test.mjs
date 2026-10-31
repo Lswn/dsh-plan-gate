@@ -112,6 +112,16 @@ test('改 / 做 / 弄 only approve before a particle', () => {
   assert.notEqual(classifyReply('弄个文件').kind, 'approve')
 })
 
+test('允许 approves; 不允许 is a refusal', () => {
+  assert.deepEqual(classifyReply('允许'), { kind: 'approve' })
+  assert.deepEqual(classifyReply('允许吧'), { kind: 'approve' })
+  assert.deepEqual(classifyReply('允许。'), { kind: 'approve' })
+  assert.notEqual(classifyReply('不允许').kind, 'approve')
+  assert.notEqual(classifyReply('不要允许').kind, 'approve')
+  const withNote = classifyReply('允许你联网')
+  assert.equal(withNote.kind, 'amend')
+})
+
 test('继续 is an approval too', () => {
   assert.deepEqual(classifyReply('继续'), { kind: 'approve' })
   assert.deepEqual(classifyReply('继续吧'), { kind: 'approve' })
