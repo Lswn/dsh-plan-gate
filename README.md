@@ -36,12 +36,6 @@ DSH：按方案执行。方案内的动作放行；
 dsh plugin --profile desktop add dsh-plan-gate
 ```
 
-本地开发用链接（不复制文件）：
-
-```powershell
-dsh plugin --profile desktop add link:"F:\path\to\dsh-plan-gate"
-```
-
 装完**必须重启 DSH**：Host 侧插件只在启动时加载；改配置、改源码同理。
 
 ## 升级
@@ -228,7 +222,7 @@ pending 只允许一条，避免「同意」指向不明。越界不「锁死」
 7. **过去式当批准**（最危险方向）：`按你说的做了`。修：`PAST_SENSITIVE` + 去掉 `做` 填充词。测试：`a past-tense "了" is not an approval`。
 8. **emoji 让批准变修订**：`同意👍`。修：边界类加 `\p{Extended_Pictographic}`，首尾清理图形符号。测试：`同意👍`、`收到👌`。
 9. **fail-open 与 fail-closed**：闸门异常 → 拒绝；`propose_plan` 注册失败 → 自我禁用（否则没有审批通道，会永久锁死）。
-10. **改源码不等于生效**：Host 插件启动时加载并缓存，`link:` 安装后改源码/配置都要重启。
+10. **改源码不等于生效**：Host 插件启动时加载并缓存，改源码/配置后都要重启。
 11. **续接词正则漏了语气词**：`继续吧` 不匹配 `[\s。.!！~]*$`。修：尾类加 `PARTICLES`。注意整词匹配的局限：`接着做` 仍然不认。
 
 ## 7. 测试矩阵（93 条）
@@ -258,7 +252,7 @@ node test/rules.test.mjs && node test/gate.test.mjs && node test/stress.test.mjs
 1. `package.json`：`type: module`、`main`、`dsh.bundle.patch`、零依赖。
 2. `cordis.patch.yml`：`insert` 一条 `plan-gate`。
 3. 先写 `rules.js` + 测试，把判定与路径规则钉死；再写状态机；最后接线。
-4. `dsh plugin --profile desktop add link:"<路径>"`，重启。
+4. 按上文「安装」装好插件并重启。
 5. 用一句口语批准一次，验证真实流量。
 
 ## 许可
